@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gulzodaxon & Abrorbek — Qizlar Bazmi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Qizlar bazmi — rose gold + mauve + blush palette */
+  --navy:#4a2540;--navy-dark:#2e1528;--navy-mid:#6b3a5e;
+  --beige:#f9ede8;--beige-light:#fdf5f2;--beige-pale:#fff8f6;
+  --gold:#c8846b;--gold-light:#e8b4a0;--gold-pale:#f5d5c8;
+  --rose:#d4688a;--rose-light:#e89ab0;--rose-pale:#f7d0dc;
+  --mauve:#9b6b8a;--mauve-light:#c4a0b8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--navy-dark);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--beige)}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:2px}
+
+/* ── LANG ── */
+#langSwitch{
+  position:fixed;top:66px;right:16px;z-index:300;
+  display:flex;border-radius:20px;overflow:hidden;
+  border:1.5px solid rgba(212,104,138,.45);
+  box-shadow:0 4px 16px rgba(46,21,40,.28);
+}
+.lang-btn{padding:7px 14px;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;background:rgba(46,21,40,.8);color:rgba(253,245,242,.5);backdrop-filter:blur(10px);transition:all .3s}
+.lang-btn.active{background:var(--rose);color:#fff}
+.lang-btn:hover:not(.active){color:var(--rose-light)}
+
+/* ── MUSIC ── */
+#musicBtn{position:fixed;bottom:24px;right:24px;z-index:9999;width:50px;height:50px;border-radius:50%;background:rgba(253,245,242,.92);backdrop-filter:blur(10px);border:2px solid var(--rose);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(212,104,138,.4);transition:all .3s;font-size:18px}
+#musicBtn:hover{transform:scale(1.1)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;background:rgba(46,21,40,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,104,138,.28)}
+nav a{font-size:9px;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:rgba(253,245,242,.65);text-decoration:none;transition:color .3s;position:relative}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--rose);transform:scaleX(0);transition:transform .3s}
+nav a:hover{color:var(--rose-light)}
+nav a:hover::after{transform:scaleX(1)}
+
+/* ══════════════════════════════
+   INTRO — gate screen
+══════════════════════════════ */
+#introOverlay{position:fixed;inset:0;z-index:500;overflow:hidden;background:#1a0a12}
+
+.i-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:2}
+.i-slide.active{opacity:1;pointer-events:all}
+
+/* Stars */
+.i-star{position:absolute;border-radius:50%;background:var(--rose-light);animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.7;transform:scale(1.5)}}
+
+.gate-scene{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.gate-scene svg{width:min(500px,100vw);height:auto;flex-shrink:0;animation:gateReveal 2s ease forwards;opacity:0}
+@keyframes gateReveal{0%{opacity:0;transform:translateY(30px) scale(.97)}40%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+.gate-text{position:relative;z-index:3;text-align:center;padding:28px 28px 44px;width:100%;background:linear-gradient(0deg,rgba(26,10,18,.98) 0%,rgba(26,10,18,.7) 60%,transparent 100%)}
+.gate-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,2.5vw,17px);font-style:italic;color:rgba(253,245,242,.55);letter-spacing:3px;margin-bottom:8px;opacity:0;animation:fadeUp .8s 1.8s ease forwards}
+.gate-main{font-family:'Great Vibes',cursive;font-size:clamp(38px,8vw,62px);color:var(--beige-light);line-height:1.15;margin-bottom:6px;opacity:0;animation:fadeUp .8s 2.1s ease forwards;text-shadow:0 0 40px rgba(212,104,138,.5)}
+.gate-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(12px,2vw,15px);font-style:italic;color:rgba(253,245,242,.4);letter-spacing:4px;margin-bottom:22px;opacity:0;animation:fadeUp .8s 2.4s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── SECTION WRAP ── */
+.section-wrap{position:relative;min-height:100vh;background:var(--navy-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:88px 20px 60px;overflow:hidden}
+/* Rose floral corners */
+.section-wrap::before{content:'';position:absolute;top:0;left:0;width:300px;height:300px;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 52px 64px at 78px 98px,rgba(228,165,185,.72) 0%,transparent 72%),
+    radial-gradient(ellipse 44px 56px at 135px 58px,rgba(196,160,184,.62) 0%,transparent 72%),
+    radial-gradient(ellipse 60px 42px at 50px 170px,rgba(228,165,185,.68) 0%,transparent 72%),
+    radial-gradient(ellipse 40px 54px at 110px 192px,rgba(245,208,220,.6) 0%,transparent 72%),
+    radial-gradient(ellipse 50px 34px at 192px 160px,rgba(228,165,185,.55) 0%,transparent 72%),
+    radial-gradient(ellipse 34px 46px at 232px 98px,rgba(196,160,184,.5) 0%,transparent 72%),
+    radial-gradient(ellipse 68px 50px at 34px 262px,rgba(212,104,138,.6) 0%,transparent 72%);
+}
+.section-wrap::after{content:'';position:absolute;bottom:0;right:0;width:300px;height:300px;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 52px 64px at 202px 182px,rgba(228,165,185,.72) 0%,transparent 72%),
+    radial-gradient(ellipse 60px 42px at 248px 128px,rgba(228,165,185,.68) 0%,transparent 72%),
+    radial-gradient(ellipse 40px 54px at 188px 108px,rgba(245,208,220,.6) 0%,transparent 72%),
+    radial-gradient(ellipse 68px 50px at 268px 42px,rgba(212,104,138,.6) 0%,transparent 72%),
+    radial-gradient(ellipse 30px 44px at 148px 42px,rgba(196,160,184,.55) 0%,transparent 72%);
+}
+
+/* ── CARDS ── */
+.arch-card{position:relative;z-index:2;max-width:415px;width:100%;
+  background:linear-gradient(168deg,var(--beige-light) 0%,var(--beige) 58%,#f0d0c8 100%);
+  border-radius:208px 208px 10px 10px;
+  border:2px solid var(--rose);
+  box-shadow:0 0 0 1px rgba(212,104,138,.1),0 24px 70px rgba(46,21,40,.4),inset 0 1px 0 rgba(255,255,255,.55);
+  padding:54px 36px 50px;text-align:center;animation:archIn 1.2s ease forwards}
+@keyframes archIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.arch-card::before{content:'';position:absolute;top:-2px;left:12%;right:12%;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),var(--rose),var(--gold-light),transparent)}
+
+.flat-card{position:relative;z-index:2;max-width:435px;width:100%;
+  background:linear-gradient(168deg,var(--beige-light) 0%,var(--beige) 58%,#f0d0c8 100%);
+  border-radius:14px;border:2px solid var(--rose);
+  box-shadow:0 0 0 1px rgba(212,104,138,.1),0 24px 70px rgba(46,21,40,.4),inset 0 1px 0 rgba(255,255,255,.55);
+  padding:40px 30px;text-align:center}
+.flat-card::before{content:'';position:absolute;top:-2px;left:10%;right:10%;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),var(--rose),var(--gold-light),transparent)}
+
+/* ── MONOGRAM ── */
+.monogram{width:72px;height:72px;border-radius:50%;background:rgba(228,165,185,.28);border:1.5px dashed rgba(212,104,138,.45);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Great Vibes',cursive;font-size:22px;color:var(--navy);box-shadow:0 4px 16px rgba(46,21,40,.1);position:relative}
+.monogram::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px dotted rgba(212,104,138,.28)}
+
+/* ── DIVIDER ── */
+.gdiv{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px auto}
+.gdl{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--rose))}
+.gdl.r{background:linear-gradient(90deg,var(--rose),transparent)}
+.gdd{width:5px;height:5px;background:var(--rose);transform:rotate(45deg);flex-shrink:0}
+
+/* ── INFO PILL ── */
+.info-pill{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.78);border-radius:40px;padding:12px 20px;margin:9px 0;box-shadow:0 2px 10px rgba(46,21,40,.07)}
+.info-pill-icon{width:36px;height:36px;border-radius:50%;background:rgba(228,165,185,.22);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ipl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mauve)}
+.ipv{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--navy-dark)}
+
+/* ── TYPE ── */
+.st{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--navy);line-height:1.3}
+.sl{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);font-weight:400}
+.ns{font-family:'Great Vibes',cursive;color:var(--navy-dark);line-height:1.1}
+
+/* ── COUNTDOWN ── */
+.cd-block{
+  background:rgba(255,255,255,.62);border-radius:12px;
+  padding:20px 16px;text-align:center;
+  box-shadow:0 2px 10px rgba(46,21,40,.08);border:1px solid rgba(212,104,138,.2);
+  position:relative;overflow:hidden;max-width:340px;margin:0 auto;width:100%;
+}
+.cd-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.cd-bt{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mauve);margin-bottom:12px}
+.cd-nums{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cdi{background:rgba(74,37,64,.07);border-radius:6px;padding:10px 8px;min-width:56px;text-align:center}
+.cdn{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,42px);font-weight:600;color:var(--navy-dark);display:block;line-height:1;transition:all .2s}
+.cdl{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--mauve);margin-top:3px}
+.cdw{font-size:11px;color:var(--mauve);letter-spacing:1px;margin-top:12px;font-style:italic}
+
+/* ── BUTTONS ── */
+.btn-r{display:inline-flex;align-items:center;gap:9px;padding:13px 32px;border-radius:40px;
+  background:linear-gradient(135deg,var(--rose),#a84468);
+  color:#fff;border:none;cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(212,104,138,.42);transition:all .4s;text-decoration:none}
+.btn-r:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(212,104,138,.58)}
+.btn-n{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:40px;background:rgba(74,37,64,.1);border:1.5px solid var(--navy);color:var(--navy-dark);font-family:'Jost',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s}
+.btn-n:hover{background:var(--navy);color:var(--beige-light);transform:translateY(-2px)}
+
+/* ── MAP ── */
+.map-embed{width:100%;height:240px;border-radius:10px;overflow:hidden;border:2px solid rgba(212,104,138,.28);margin:14px 0}
+.map-embed iframe{width:100%;height:100%;border:none}
+.map-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+/* ── FOOTER ── */
+.footer-wrap{position:relative;background:var(--navy-dark);padding:64px 20px;text-align:center;overflow:hidden}
+.footer-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.footer-wrap::after{content:'';position:absolute;bottom:0;right:0;width:260px;height:260px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 44px 56px at 210px 210px,rgba(228,165,185,.5) 0%,transparent 72%),
+    radial-gradient(ellipse 50px 36px at 240px 140px,rgba(245,208,220,.45) 0%,transparent 72%),
+    radial-gradient(ellipse 58px 44px at 268px 50px,rgba(212,104,138,.55) 0%,transparent 72%);
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:all .75s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--navy-dark);color:var(--beige-light);padding:12px 24px;border-radius:40px;font-size:13px;letter-spacing:1px;box-shadow:0 6px 22px rgba(46,21,40,.3);opacity:0;transition:all .4s;z-index:9999;pointer-events:none;border:1px solid rgba(212,104,138,.38);white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:480px){
+  nav{padding:12px 10px;gap:14px}nav a{font-size:8px;letter-spacing:2px}
+  #langSwitch{top:60px;right:10px}
+  .arch-card{padding:44px 22px 38px}.flat-card{padding:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+<button id="musicBtn">🎵</button>
+<div id="langSwitch">
+  <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+  <button class="lang-btn" onclick="setLang('ru')">RU</button>
+</div>
+
+<!-- ══ INTRO ══ -->
+<div id="introOverlay">
+  <div id="stars"></div>
+
+  <div class="i-slide active" id="is1">
+    <div class="gate-scene">
+      <svg viewBox="0 0 480 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="sky" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#3d1a2e" stop-opacity=".95"/>
+            <stop offset="100%" stop-color="#1a0a12" stop-opacity="1"/>
+          </radialGradient>
+          <linearGradient id="roseGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0a0b8"/>
+            <stop offset="50%" stop-color="#d4688a"/>
+            <stop offset="100%" stop-color="#a04468"/>
+          </linearGradient>
+          <linearGradient id="roseGrad2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#a04468"/>
+            <stop offset="50%" stop-color="#f0a0b8"/>
+            <stop offset="100%" stop-color="#a04468"/>
+          </linearGradient>
+          <linearGradient id="doorGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d4688a" stop-opacity=".12"/>
+            <stop offset="50%" stop-color="#fdf5f2" stop-opacity=".06"/>
+            <stop offset="100%" stop-color="#d4688a" stop-opacity=".12"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="softglow"><feGaussianBlur stdDeviation="6" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <rect width="480" height="520" fill="url(#sky)"/>
+
+        <!-- Moon halo -->
+        <circle cx="240" cy="60" r="55" fill="none" stroke="rgba(212,104,138,.1)" stroke-width="30"/>
+        <circle cx="240" cy="60" r="38" fill="rgba(253,245,242,.05)"/>
+        <circle cx="240" cy="60" r="22" fill="rgba(253,245,242,.08)" filter="url(#softglow)"/>
+        <circle cx="240" cy="60" r="14" fill="#fdf5f2" opacity=".8" filter="url(#glow)"/>
+        <circle cx="246" cy="56" r="11" fill="#1a0a12" opacity=".65"/>
+
+        <!-- Arch glow -->
+        <ellipse cx="240" cy="210" rx="110" ry="20" fill="rgba(212,104,138,.07)" filter="url(#softglow)"/>
+
+        <!-- LEFT COLUMN -->
+        <rect x="50" y="210" width="28" height="240" fill="#2e1528" rx="2"/>
+        <rect x="48" y="208" width="32" height="6" fill="url(#roseGrad2)" rx="1"/>
+        <rect x="42" y="195" width="44" height="16" fill="#3d1a2e" rx="2"/>
+        <rect x="40" y="192" width="48" height="5" fill="url(#roseGrad2)" rx="1"/>
+        <rect x="42" y="448" width="44" height="12" fill="#3d1a2e" rx="2"/>
+        <rect x="40" y="458" width="48" height="4" fill="url(#roseGrad2)" rx="1"/>
+        <line x1="60" y1="220" x2="60" y2="445" stroke="rgba(212,104,138,.18)" stroke-width="1"/>
+        <line x1="66" y1="220" x2="66" y2="445" stroke="rgba(212,104,138,.18)" stroke-width="1"/>
+
+        <!-- RIGHT COLUMN -->
+        <rect x="402" y="210" width="28" height="240" fill="#2e1528" rx="2"/>
+        <rect x="400" y="208" width="32" height="6" fill="url(#roseGrad2)" rx="1"/>
+        <rect x="396" y="195" width="44" height="16" fill="#3d1a2e" rx="2"/>
+        <rect x="394" y="192" width="48" height="5" fill="url(#roseGrad2)" rx="1"/>
+        <rect x="396" y="448" width="44" height="12" fill="#3d1a2e" rx="2"/>
+        <rect x="394" y="458" width="48" height="4" fill="url(#roseGrad2)" rx="1"/>
+        <line x1="414" y1="220" x2="414" y2="445" stroke="rgba(212,104,138,.18)" stroke-width="1"/>
+        <line x1="420" y1="220" x2="420" y2="445" stroke="rgba(212,104,138,.18)" stroke-width="1"/>
+
+        <!-- ARCH -->
+        <path d="M50 210 Q50 100 240 90 Q430 100 430 210" fill="none" stroke="url(#roseGrad2)" stroke-width="4"/>
+        <path d="M62 212 Q62 112 240 102 Q418 112 418 212" fill="none" stroke="rgba(212,104,138,.28)" stroke-width="1.5"/>
+        <path d="M64 214 Q64 115 240 105 Q416 115 416 214 L416 460 L64 460 Z" fill="url(#doorGrad)"/>
+
+        <!-- Keystone -->
+        <path d="M220 96 L240 80 L260 96 L255 104 L240 92 L225 104 Z" fill="url(#roseGrad)" opacity=".9" filter="url(#glow)"/>
+
+        <!-- LEFT DOOR -->
+        <rect x="80" y="230" width="130" height="225" fill="rgba(45,15,35,.6)" rx="3"/>
+        <rect x="82" y="232" width="126" height="221" fill="none" stroke="rgba(212,104,138,.32)" stroke-width="1.5" rx="2"/>
+        <path d="M80 280 Q80 230 145 225 Q210 230 210 280" fill="rgba(45,15,35,.5)" stroke="rgba(212,104,138,.32)" stroke-width="1.5"/>
+        <rect x="92" y="295" width="106" height="70" fill="none" stroke="rgba(212,104,138,.22)" stroke-width="1" rx="4"/>
+        <rect x="100" y="303" width="90" height="54" fill="none" stroke="rgba(212,104,138,.16)" stroke-width="1" rx="3"/>
+        <path d="M145 320 L158 333 L145 346 L132 333 Z" fill="none" stroke="rgba(212,104,138,.42)" stroke-width="1.5"/>
+        <circle cx="145" cy="333" r="4" fill="rgba(212,104,138,.4)" filter="url(#glow)"/>
+        <!-- Rose on left door -->
+        <circle cx="145" cy="380" r="10" fill="rgba(212,104,138,.35)"/>
+        <circle cx="145" cy="380" r="6" fill="rgba(240,160,184,.4)"/>
+        <circle cx="145" cy="380" r="3" fill="rgba(253,208,220,.5)"/>
+        <path d="M138 375 Q133 368 138 363" fill="none" stroke="rgba(180,140,165,.35)" stroke-width="1.2"/>
+        <path d="M152 375 Q157 368 152 363" fill="none" stroke="rgba(180,140,165,.35)" stroke-width="1.2"/>
+        <rect x="80" y="268" width="12" height="20" fill="rgba(212,104,138,.5)" rx="2"/>
+        <rect x="80" y="390" width="12" height="20" fill="rgba(212,104,138,.5)" rx="2"/>
+
+        <!-- RIGHT DOOR -->
+        <rect x="270" y="230" width="130" height="225" fill="rgba(45,15,35,.6)" rx="3"/>
+        <rect x="272" y="232" width="126" height="221" fill="none" stroke="rgba(212,104,138,.32)" stroke-width="1.5" rx="2"/>
+        <path d="M270 280 Q270 230 335 225 Q400 230 400 280" fill="rgba(45,15,35,.5)" stroke="rgba(212,104,138,.32)" stroke-width="1.5"/>
+        <rect x="282" y="295" width="106" height="70" fill="none" stroke="rgba(212,104,138,.22)" stroke-width="1" rx="4"/>
+        <rect x="290" y="303" width="90" height="54" fill="none" stroke="rgba(212,104,138,.16)" stroke-width="1" rx="3"/>
+        <path d="M335 320 L348 333 L335 346 L322 333 Z" fill="none" stroke="rgba(212,104,138,.42)" stroke-width="1.5"/>
+        <circle cx="335" cy="333" r="4" fill="rgba(212,104,138,.4)" filter="url(#glow)"/>
+        <circle cx="335" cy="380" r="10" fill="rgba(212,104,138,.35)"/>
+        <circle cx="335" cy="380" r="6" fill="rgba(240,160,184,.4)"/>
+        <circle cx="335" cy="380" r="3" fill="rgba(253,208,220,.5)"/>
+        <path d="M328 375 Q323 368 328 363" fill="none" stroke="rgba(180,140,165,.35)" stroke-width="1.2"/>
+        <path d="M342 375 Q347 368 342 363" fill="none" stroke="rgba(180,140,165,.35)" stroke-width="1.2"/>
+        <rect x="388" y="268" width="12" height="20" fill="rgba(212,104,138,.5)" rx="2"/>
+        <rect x="388" y="390" width="12" height="20" fill="rgba(212,104,138,.5)" rx="2"/>
+
+        <!-- Handles -->
+        <circle cx="207" cy="355" r="7" fill="url(#roseGrad)" filter="url(#glow)"/>
+        <circle cx="207" cy="355" r="4" fill="rgba(253,245,242,.6)"/>
+        <circle cx="273" cy="355" r="7" fill="url(#roseGrad)" filter="url(#glow)"/>
+        <circle cx="273" cy="355" r="4" fill="rgba(253,245,242,.6)"/>
+
+        <!-- Light rays -->
+        <line x1="240" y1="80" x2="130" y2="200" stroke="rgba(212,104,138,.05)" stroke-width="8"/>
+        <line x1="240" y1="80" x2="350" y2="200" stroke="rgba(212,104,138,.05)" stroke-width="8"/>
+
+        <!-- Flowers on arch — rose style -->
+        <circle cx="108" cy="168" r="10" fill="rgba(245,180,196,.6)"/>
+        <circle cx="100" cy="155" r="7" fill="rgba(212,104,138,.55)"/>
+        <circle cx="124" cy="153" r="8" fill="rgba(245,180,196,.55)"/>
+        <circle cx="92" cy="176" r="5" fill="rgba(212,104,138,.45)"/>
+        <circle cx="118" cy="182" r="6" fill="rgba(196,160,184,.5)"/>
+        <path d="M83 194 Q100 173 122 162" fill="none" stroke="rgba(196,160,184,.3)" stroke-width="1.5"/>
+
+        <circle cx="372" cy="168" r="10" fill="rgba(245,180,196,.6)"/>
+        <circle cx="380" cy="155" r="7" fill="rgba(212,104,138,.55)"/>
+        <circle cx="356" cy="153" r="8" fill="rgba(245,180,196,.55)"/>
+        <circle cx="388" cy="176" r="5" fill="rgba(212,104,138,.45)"/>
+        <circle cx="362" cy="182" r="6" fill="rgba(196,160,184,.5)"/>
+        <path d="M397 194 Q380 173 358 162" fill="none" stroke="rgba(196,160,184,.3)" stroke-width="1.5"/>
+
+        <!-- Bottom flowers corners -->
+        <circle cx="38" cy="440" r="16" fill="rgba(212,104,138,.4)"/>
+        <circle cx="28" cy="425" r="10" fill="rgba(245,180,196,.45)"/>
+        <circle cx="55" cy="428" r="12" fill="rgba(228,145,172,.42)"/>
+        <circle cx="20" cy="445" r="8" fill="rgba(196,140,165,.4)"/>
+
+        <circle cx="442" cy="440" r="16" fill="rgba(212,104,138,.4)"/>
+        <circle cx="452" cy="425" r="10" fill="rgba(245,180,196,.45)"/>
+        <circle cx="425" cy="428" r="12" fill="rgba(228,145,172,.42)"/>
+        <circle cx="460" cy="445" r="8" fill="rgba(196,140,165,.4)"/>
+
+        <!-- Ground -->
+        <rect x="0" y="475" width="480" height="45" fill="rgba(26,10,18,.95)"/>
+        <ellipse cx="240" cy="490" rx="200" ry="18" fill="rgba(212,104,138,.06)" filter="url(#softglow)"/>
+      </svg>
+    </div>
+
+    <div class="gate-text">
+      <p class="gate-tagline" id="g1-tag">Yangi hayot eshiklari oldida</p>
+      <h1 class="gate-main" id="g1-main">Gulzodaxon & Abrorbek</h1>
+      <p class="gate-sub" id="g1-sub">3 IYUN 2026 · QIZLAR BAZMI · 18:00</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN SITE ══ -->
+<div id="mainSite" style="display:none">
+
+<nav>
+  <a href="#hero"        id="nav1">Taklif</a>
+  <a href="#countdown"   id="nav2">Vaqt</a>
+  <a href="#details"     id="nav3">Ma'lumot</a>
+  <a href="#map-section" id="nav4">Manzil</a>
+</nav>
+
+<!-- HERO -->
+<div class="section-wrap" id="hero">
+  <div class="arch-card">
+    <div class="monogram">G&A</div>
+    <p class="sl" style="margin-bottom:5px" id="h-family">Musaevlar Oilasi taklif etadi</p>
+    <div class="gdiv"><div class="gdl"></div><div class="gdd"></div><div class="gdl r"></div></div>
+    <p class="st" style="font-size:clamp(15px,2.8vw,20px);font-weight:400;margin-bottom:2px" id="h-greet">Assalomu alaykum!</p>
+    <p class="st" style="font-size:clamp(13px,2.3vw,16px);color:var(--mauve);line-height:1.85;margin-bottom:20px" id="h-invite">
+      Hurmatli aziz mehmonimiz!<br>Sizlarni aziz farzandlarimiz<br><strong style="color:var(--navy-dark)">Gulzodaxon va Abrorbek</strong>larning<br>nikoh to'ylari munosabati bilan<br>Qizlar bazmi<span id="h-bazmi-text">ga taklif etamiz</span>
+    </p>
+    <div class="gdiv" style="margin:16px auto"><div class="gdl"></div><div class="gdd"></div><div class="gdl r"></div></div>
+    <div class="info-pill">
+      <div class="info-pill-icon">💃</div>
+      <div class="info-pill-text">
+        <div class="ipl" id="h-toy-lbl">Qizlar bazmi</div>
+        <div class="ipv">3 Iyun 2026 · 18:00</div>
+      </div>
+    </div>
+    <div class="info-pill">
+      <div class="info-pill-icon">🏛️</div>
+      <div class="info-pill-text">
+        <div class="ipl" id="h-loc-lbl">Manzil</div>
+        <div class="ipv" id="h-loc-val">"Afsona" to'yxonasi</div>
+      </div>
+    </div>
+    <p class="st" style="font-size:clamp(12px,2vw,14px);color:var(--mauve);margin-top:18px;line-height:1.7" id="h-family2">
+      Hurmat ila: Avaz ota o'g'li<br>Zahriddin Musaevlar oilasi
+    </p>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="section-wrap" id="countdown">
+  <div class="flat-card reveal">
+    <div class="monogram" style="width:58px;height:58px;font-size:18px;margin-bottom:14px">G&A</div>
+    <h2 class="st" style="font-size:clamp(21px,4vw,29px)" id="cd-title">Qizlar bazmi<br>ga qadar</h2>
+    <p class="sl" style="margin:7px 0 20px" id="cd-sub">3 Iyun 2026 · 18:00</p>
+    <div class="cd-block">
+      <div class="cd-nums">
+        <div class="cdi"><span class="cdn" id="toy-d">--</span><div class="cdl" id="cdl-d">kun</div></div>
+        <div class="cdi"><span class="cdn" id="toy-h">--</span><div class="cdl" id="cdl-h">soat</div></div>
+        <div class="cdi"><span class="cdn" id="toy-m">--</span><div class="cdl" id="cdl-m">daqiqa</div></div>
+        <div class="cdi"><span class="cdn" id="toy-s">--</span><div class="cdl" id="cdl-s">soniya</div></div>
+      </div>
+      <div class="cdw">3 Iyun 2026, soat 18:00</div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAILS -->
+<div class="section-wrap" id="details">
+  <div class="arch-card reveal" style="animation:none">
+    <div class="monogram">G&A</div>
+    <h2 class="st" style="font-size:clamp(21px,4vw,29px);margin-bottom:16px" id="det-title">Tadbir tafsilotlari</h2>
+    <div class="info-pill">
+      <div class="info-pill-icon">💃</div>
+      <div class="info-pill-text">
+        <div class="ipl" id="det-toy-lbl">Qizlar bazmi</div>
+        <div class="ipv" id="det-toy-val">3 Iyun 2026, soat 18:00</div>
+      </div>
+    </div>
+    <div class="info-pill">
+      <div class="info-pill-icon">👗</div>
+      <div class="info-pill-text">
+        <div class="ipl" id="det-dress-lbl">Kiyim kodi</div>
+        <div class="ipv" id="det-dress-val">Rasmiy kiyim</div>
+      </div>
+    </div>
+    <div class="info-pill">
+      <div class="info-pill-icon">🏛️</div>
+      <div class="info-pill-text">
+        <div class="ipl" id="det-loc-lbl">Manzil</div>
+        <div class="ipv" id="det-loc-val">"Afsona" to'yxonasi, Toshkent</div>
+      </div>
+    </div>
+    <div class="info-pill">
+      <div class="info-pill-icon">👨‍👩‍👧</div>
+      <div class="info-pill-text">
+        <div class="ipl" id="det-family-lbl">Oila</div>
+        <div class="ipv" id="det-family-val">Zahriddin Musaevlar oilasi</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="section-wrap" id="map-section">
+  <div class="flat-card reveal">
+    <div class="monogram" style="width:56px;height:56px;font-size:18px;margin-bottom:13px">G&A</div>
+    <h2 class="st" style="font-size:clamp(20px,4vw,27px);margin-bottom:3px" id="map-title">Tadbir manzili</h2>
+    <p class="sl" style="margin-bottom:12px" id="map-sub">"Afsona" to'yxonasi · Toshkent</p>
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2998.8!2d70.0859522!3d41.0128981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38afe999d52ddb65%3A0xfd07bc1865e32577!2z0KDQtdGB0YLQvtGA0LDQvSAiQUZTT05BIg!5e0!3m2!1sru!2s!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="map-btns">
+      <a href="https://maps.app.goo.gl/D684q8k1uY8LXFFp8" target="_blank" class="btn-n">🗺️ Google Maps</a>
+      <a href="https://yandex.com/maps/?ll=70.0859522,41.0128981&z=16&pt=70.0859522,41.0128981,pm2rdm" target="_blank" class="btn-n">📍 Yandex</a>
+      <a href="https://maps.google.com/?q=41.0128981,70.0859522&dirflg=d" target="_blank" class="btn-r" id="map-btn3">🧭 Marshrut</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-wrap">
+  <div class="monogram" style="width:62px;height:62px;font-size:21px;margin-bottom:16px;background:rgba(240,160,184,.1)">G&A</div>
+  <h2 class="ns" style="font-size:clamp(42px,9vw,66px);color:var(--beige-light);margin-bottom:13px">Gulzodaxon & Abrorbek</h2>
+  <div style="display:flex;align-items:center;gap:14px;margin:14px auto;justify-content:center">
+    <div style="height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--rose))"></div>
+    <div style="color:var(--rose);font-size:13px;letter-spacing:8px">♥ ♥ ♥</div>
+    <div style="height:1px;width:80px;background:linear-gradient(90deg,var(--rose),transparent)"></div>
+  </div>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:rgba(253,245,242,.45);line-height:1.85;margin-bottom:22px" id="footer-msg">
+    Sizni Qizlar bazmimizda kutib qolamiz!<br>Kelishingiz bizga eng katta sovg'a! 💗
+  </p>
+  <p style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(253,245,242,.22)" id="footer-date">3 Iyun 2026 · "Afsona" to'yxonasi · Toshkent</p>
+  <p style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(253,245,242,.1);margin-top:18px">Musaevlar Oilasi</p>
+</div>
+
+</div><!-- /mainSite -->
+
+<script>
+/* ══ TRANSLATIONS ══ */
+const T = {
+  uz:{
+    nav:['Taklif','Vaqt',"Ma'lumot",'Manzil'],
+    g1tag:'Yangi hayot eshiklari oldida',
+    g1main:'Gulzodaxon & Abrorbek',
+    g1sub:'3 IYUN 2026 · QIZLAR BAZMI · 18:00',
+    hfamily:'Musaevlar Oilasi taklif etadi',
+    hgreet:'Assalomu alaykum!',
+    hinvite:'Hurmatli aziz mehmonimiz!<br>Sizlarni aziz farzandlarimiz<br><strong style="color:var(--navy-dark)">Gulzodaxon va Abrorbek</strong>larning<br>nikoh to\'ylari munosabati bilan<br>Qizlar bazmiga taklif etamiz',
+    htoylbl:'Qizlar bazmi', hloclbl:'Manzil',
+    hlocval:'"Afsona" to\'yxonasi',
+    hfamily2:'Hurmat ila: Avaz ota o\'g\'li<br>Zahriddin Musaevlar oilasi',
+    cdtitle:"Qizlar bazmi<br>ga qadar", cdsub:'3 Iyun 2026 · 18:00',
+    cdlbls:['kun','soat','daqiqa','soniya'],
+    dettitle:'Tadbir tafsilotlari',
+    dettoylbl:'Qizlar bazmi', dettoyval:'3 Iyun 2026, soat 18:00',
+    detdresslbl:'Kiyim kodi', detdressval:'Rasmiy kiyim',
+    detloclbl:'Manzil', detlocval:'"Afsona" to\'yxonasi, Toshkent',
+    detfamilylbl:'Oila', detfamilyval:'Zahriddin Musaevlar oilasi',
+    maptitle:'Tadbir manzili', mapsub:'"Afsona" to\'yxonasi · Toshkent',
+    mapbtn3:'🧭 Marshrut',
+    footermsg:'Sizni Qizlar bazmimizda kutib qolamiz!<br>Kelishingiz bizga eng katta sovg\'a! 💗',
+    footerdate:'3 Iyun 2026 · "Afsona" to\'yxonasi · Toshkent'
+  },
+  ru:{
+    nav:['Приглашение','Таймер','Детали','Место'],
+    g1tag:'У ворот новой жизни',
+    g1main:'Гулзодахон & Аброрбек',
+    g1sub:'3 ИЮНЯ 2026 · ДЕВИЧНИК · 18:00',
+    hfamily:'Семья Мусаевых приглашает',
+    hgreet:'Ассалому алейкум!',
+    hinvite:'Уважаемый дорогой гость!<br>Приглашаем вас на девичник<br>в честь бракосочетания<br>наших детей<br><strong style="color:var(--navy-dark)">Гулзодахон и Аброрбека</strong>',
+    htoylbl:'Девичник', hloclbl:'Адрес',
+    hlocval:'Ресторан «Афсона»',
+    hfamily2:'С уважением: семья<br>Захриддина сына Аваза Мусаевых',
+    cdtitle:'До девичника', cdsub:'3 Июня 2026 · 18:00',
+    cdlbls:['дней','часов','минут','секунд'],
+    dettitle:'Детали мероприятия',
+    dettoylbl:'Девичник', dettoyval:'3 Июня 2026, в 18:00',
+    detdresslbl:'Дресс-код', detdressval:'Официальный стиль',
+    detloclbl:'Адрес', detlocval:'Ресторан «Афсона», Ташкент',
+    detfamilylbl:'Семья', detfamilyval:'Семья Захриддина Мусаевых',
+    maptitle:'Место проведения', mapsub:'Ресторан «Афсона» · Ташкент',
+    mapbtn3:'🧭 Маршрут',
+    footermsg:'Ждём вас на нашем девичнике!<br>Ваше присутствие — лучший подарок! 💗',
+    footerdate:'3 Июня 2026 · Ресторан «Афсона» · Ташкент'
+  }
+};
+
+let lang='uz';
+const sv=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+const sh=(id,v)=>{const e=document.getElementById(id);if(e)e.innerHTML=v;};
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+  const t=T[l];
+  ['nav1','nav2','nav3','nav4'].forEach((id,i)=>sv(id,t.nav[i]));
+  sv('g1-tag',t.g1tag); sv('g1-main',t.g1main); sv('g1-sub',t.g1sub);
+  sv('h-family',t.hfamily); sv('h-greet',t.hgreet);
+  sh('h-invite',t.hinvite);
+  sv('h-toy-lbl',t.htoylbl); sv('h-loc-lbl',t.hloclbl); sv('h-loc-val',t.hlocval);
+  sh('h-family2',t.hfamily2);
+  sh('cd-title',t.cdtitle); sv('cd-sub',t.cdsub);
+  ['cdl-d','cdl-h','cdl-m','cdl-s'].forEach((id,i)=>sv(id,t.cdlbls[i]));
+  sv('det-title',t.dettitle);
+  sv('det-toy-lbl',t.dettoylbl); sv('det-toy-val',t.dettoyval);
+  sv('det-dress-lbl',t.detdresslbl); sv('det-dress-val',t.detdressval);
+  sv('det-loc-lbl',t.detloclbl); sv('det-loc-val',t.detlocval);
+  sv('det-family-lbl',t.detfamilylbl); sv('det-family-val',t.detfamilyval);
+  sv('map-title',t.maptitle); sv('map-sub',t.mapsub); sv('map-btn3',t.mapbtn3);
+  sh('footer-msg',t.footermsg); sv('footer-date',t.footerdate);
+}
+
+/* ══ STARS ══ */
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<50;i++){
+    const d=document.createElement('div');
+    d.className='i-star';
+    const sz=1+Math.random()*2.5;
+    d.style.cssText=`position:absolute;border-radius:50%;background:rgba(245,180,200,0.8);width:${sz}px;height:${sz}px;top:${Math.random()*80}%;left:${Math.random()*100}%;animation:twinkle ${2+Math.random()*4}s ease-in-out infinite;animation-delay:${Math.random()*4}s`;
+    c.appendChild(d);
+  }
+})();
+
+/* ══ COUNTDOWN ══ */
+const pad=n=>String(n).padStart(2,'0');
+function diffTo(target){
+  let ms=target-new Date();
+  if(ms<=0)return{d:0,h:0,m:0,s:0};
+  const d=Math.floor(ms/86400000);ms-=d*86400000;
+  const h=Math.floor(ms/3600000);ms-=h*3600000;
+  const m=Math.floor(ms/60000);ms-=m*60000;
+  const s=Math.floor(ms/1000);
+  return{d,h,m,s};
+}
+const BAZMI=new Date('2026-06-03T18:00:00');
+function tick(){
+  const t=diffTo(BAZMI);
+  sv('toy-d',pad(t.d)); sv('toy-h',pad(t.h));
+  sv('toy-m',pad(t.m)); sv('toy-s',pad(t.s));
+}
+tick(); setInterval(tick,1000);
+
+/* ══ INTRO — auto-enter after 4s ══ */
+let entered=false;
+function enterSite(){
+  if(entered)return; entered=true;
+  const ov=document.getElementById('introOverlay');
+  ov.style.transition='opacity 1.1s ease'; ov.style.opacity='0';
+  setTimeout(()=>{
+    ov.style.display='none';
+    document.getElementById('mainSite').style.display='block';
+    setTimeout(()=>{
+      document.querySelectorAll('.reveal').forEach(el=>{
+        new IntersectionObserver(([e],obs)=>{
+          if(e.isIntersecting){el.classList.add('visible');obs.disconnect();}
+        },{threshold:.12}).observe(el);
+      });
+    },100);
+  },1100);
+}
+document.getElementById('introOverlay').addEventListener('click',enterSite);
+setTimeout(enterSite,4000);
+
+/* ══ MUSIC ══ */
+const mb=document.getElementById('musicBtn');
+let playing=false,ac,gn;
+function startMusic(){
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  gn=ac.createGain();gn.gain.value=.06;gn.connect(ac.destination);
+  // Gentle waltz-like arpeggio
+  const sc=[329.63,392,493.88,659.25,783.99,659.25,493.88,392];
+  let ni=0;
+  (function play(){
+    if(!playing)return;
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.connect(g);g.connect(gn);o.type='sine';
+    o.frequency.value=sc[ni%sc.length];
+    g.gain.setValueAtTime(0,ac.currentTime);
+    g.gain.linearRampToValueAtTime(.2,ac.currentTime+.2);
+    g.gain.linearRampToValueAtTime(0,ac.currentTime+1.3);
+    o.start();o.stop(ac.currentTime+1.4);ni++;
+    setTimeout(play,850);
+  })();
+}
+mb.addEventListener('click',()=>{
+  if(!playing){playing=true;mb.textContent='🔔';try{startMusic()}catch(e){}}
+  else{playing=false;mb.textContent='🎵';if(gn)gn.gain.value=0;if(ac){ac.close();ac=null;}}
+});
+</script>
+</body>
+</html>
